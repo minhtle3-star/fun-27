@@ -259,7 +259,7 @@ button:active{transform:scale(.97)}
     <span class="tag">NO PRESSURE</span>
     <h2>Take your time<span class="nm" data-pre=", " data-post=""></span>.</h2>
     <p>Pray about it, and talk with Minh, Jentri or Krysta whenever you're ready. Your spot is waiting.</p>
-    <button id="back">I'm ready to accept</button>
+    <button id="prayTell">Let my captains know →</button><br><button class="ghost" id="back">I'm ready to accept</button>
   </section>
 
   <section id="s6">
@@ -377,6 +377,9 @@ $('copyTell').onclick=async()=>{const t=$('tellText').textContent;let ok=false;
  $('copyTell').textContent=ok?'Copied!':'Press and hold the text above to copy'};
 $('think').onclick=()=>show(5);
 $('back').onclick=()=>show(3);
+$('prayTell').onclick=()=>{const W=window.WHO||{},F=W.first||'';
+ const body='Hi Minh, Jentri & Krysta,\n\nThank you for the invite to the CLC 2027 Fun Team! I\'m praying about it and will get back to you soon.\n\n'+(st.role?'My quiz result: '+R[st.role][0]+'\n\n':'')+(F?'– '+F:'');
+ location.href='mailto:mle@watermark.org,jcornelius@watermark.org,kbrinkman@watermark.org?'+(W.email?'cc='+encodeURIComponent(W.email)+'&':'')+'subject='+encodeURIComponent('Praying about it – CLC 2027 Fun Team'+(F?' – '+F:''))+'&body='+encodeURIComponent(body)};
 function wrapText(x,t,cx,y,maxW,lh,maxLines){const w=t.split(' ');let line='',n=0;for(let i=0;i<w.length;i++){const test=line?line+' '+w[i]:w[i];if(x.measureText(test).width>maxW&&line){x.fillText(line,cx,y);y+=lh;line=w[i];if(++n>=maxLines-1){}}else line=test}x.fillText(line,cx,y);return y+lh}
 async function makeCard(){try{await document.fonts.ready}catch(e){}
  const W=900,H=1260,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
