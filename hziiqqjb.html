@@ -259,11 +259,11 @@ body.framedG::before,body.framedN::before{opacity:0}
       <div class="pos" id="pRole"></div>
       <div class="pcard-bot"><span>KINGDOM OF PRIESTS</span><span>CLC 2027</span></div>
     </div>
-    <button id="saveCard">Save my player card</button>
+    <button id="saveCard">Save my servant card</button>
     <div id="cardBox" hidden style="position:fixed;inset:0;z-index:50;background:rgba(10,4,4,.88);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center">
-<img id="cardImg" alt="Your CLC 2027 Fun Team player card" style="max-width:min(360px,86vw);max-height:70vh;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.6)">
+<img id="cardImg" alt="Your CLC 2027 Fun Team servant card" style="max-width:min(360px,86vw);max-height:70vh;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.6)">
 <p style="color:#F2F0EC;margin:14px 0 8px">Press and hold the card to save it to your photos.</p>
-<a id="cardDl" download="CLC 2027 Fun Team Player Card.png" style="color:#E7B34E;font:800 13px Archivo,sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">Download</a>
+<a id="cardDl" download="CLC 2027 Fun Team Servant Card.png" style="color:#E7B34E;font:800 13px Archivo,sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">Download</a>
 <button class="ghost" id="cardClose">Close</button></div>
     <h2>We're so glad you're in<span class="nm" data-pre=", " data-post=""></span>.</h2>
         <div id="tellUs"><p>One last step: send your answer to your captains. It opens an email to Minh, Jentri and Krysta with a copy to you. Just hit send.</p><p class="note" id="tellText" style="font-size:18px;color:var(--white)"></p><button id="sendTell">Send my answer →</button><br><button class="ghost" id="copyTell">Copy it instead</button></div>
@@ -416,9 +416,9 @@ async function makeCard(){try{await document.fonts.ready}catch(e){}
  x.fillStyle=G;x.font='800 22px Archivo, sans-serif';x.letterSpacing='4px';x.textAlign='left';x.fillText('KINGDOM OF PRIESTS',110,H-80);x.textAlign='right';x.fillText('FUN TEAM · CLC 27',W-110,H-80);x.letterSpacing='0px';x.textAlign='center';
  return c}
 $('saveCard').onclick=async()=>{const c=await makeCard(),url=c.toDataURL('image/png'),F=(window.WHO&&WHO.first)||'';
- const name='CLC 2027 Fun Team Player Card'+(F?' – '+F:'')+'.png';
+ const name='CLC 2027 Fun Team Servant Card'+(F?' – '+F:'')+'.png';
  try{const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],name,{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My CLC 2027 Fun Team player card'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My CLC 2027 Fun Team servant card'});return}}catch(e){if(e&&e.name==='AbortError')return}
  $('cardImg').src=url;$('cardDl').href=url;$('cardDl').download=name;$('cardBox').hidden=false;$('cardBox').style.display='flex'};
 $('cardClose').onclick=()=>{$('cardBox').hidden=true;$('cardBox').style.display='none'};
 window.makeCard=makeCard;
