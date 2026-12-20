@@ -244,6 +244,12 @@ button:active{transform:scale(.97)}
       <div class="pos" id="pRole"></div>
       <div class="pcard-bot"><span>KINGDOM OF PRIESTS</span><span>CLC 2027</span></div>
     </div>
+    <button id="saveCard">Save my player card</button>
+    <div id="cardBox" hidden style="position:fixed;inset:0;z-index:50;background:rgba(10,4,4,.88);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center">
+<img id="cardImg" alt="Your CLC 2027 Fun Team player card" style="max-width:min(360px,86vw);max-height:70vh;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.6)">
+<p style="color:#F2F0EC;margin:14px 0 8px">Press and hold the card to save it to your photos.</p>
+<a id="cardDl" download="CLC 2027 Fun Team Player Card.png" style="color:#E7B34E;font:800 13px Archivo,sans-serif;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">Download</a>
+<button class="ghost" id="cardClose">Close</button></div>
     <h2>We're so glad you're in<span class="nm" data-pre=", " data-post=""></span>.</h2>
         <div id="tellUs"><p>One last step: send your answer to your captains. It opens an email to Minh, Jentri and Krysta with a copy to you. Just hit send.</p><p class="note" id="tellText" style="font-size:18px;color:var(--white)"></p><button id="sendTell">Send my answer →</button><br><button class="ghost" id="copyTell">Copy it instead</button></div>
     <button class="ghost" id="again">Watch the reveal again</button>
@@ -371,11 +377,41 @@ $('copyTell').onclick=async()=>{const t=$('tellText').textContent;let ok=false;
  $('copyTell').textContent=ok?'Copied!':'Press and hold the text above to copy'};
 $('think').onclick=()=>show(5);
 $('back').onclick=()=>show(3);
+function wrapText(x,t,cx,y,maxW,lh,maxLines){const w=t.split(' ');let line='',n=0;for(let i=0;i<w.length;i++){const test=line?line+' '+w[i]:w[i];if(x.measureText(test).width>maxW&&line){x.fillText(line,cx,y);y+=lh;line=w[i];if(++n>=maxLines-1){}}else line=test}x.fillText(line,cx,y);return y+lh}
+async function makeCard(){try{await document.fonts.ready}catch(e){}
+ const W=900,H=1260,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const col={host:'#9F2E26',admin:'#36504B',helper:'#003A5D'}[st.role]||'#9F2E26',G='#E7B34E',CR='#F2F0EC';
+ const g=x.createRadialGradient(W/2,H*.35,80,W/2,H/2,H*.75);g.addColorStop(0,col);g.addColorStop(1,'#1a0d0b');x.fillStyle=col;x.fillRect(0,0,W,H);x.globalAlpha=.55;x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1;
+ for(let i=0;i<2600;i++){x.fillStyle='rgba(255,255,255,'+(Math.random()*.035)+')';x.fillRect(Math.random()*W,Math.random()*H,2,2)}
+ const arch=(m,r)=>{x.beginPath();x.moveTo(m,H-m-r*.15);x.lineTo(m,W/2);x.arc(W/2,W/2,W/2-m,Math.PI,0);x.lineTo(W-m,H-m-r*.15);x.quadraticCurveTo(W-m,H-m,W-m-r*.15,H-m);x.lineTo(m+r*.15,H-m);x.quadraticCurveTo(m,H-m,m,H-m-r*.15);x.closePath()};
+ x.strokeStyle=G;x.lineWidth=6;arch(30,120);x.stroke();x.lineWidth=2;arch(48,120);x.stroke();
+ x.textAlign='center';x.fillStyle=G;x.font='800 26px Archivo, sans-serif';x.letterSpacing='6px';x.fillText('CLC 27 · CHOSEN BY LOT',W/2,190);x.letterSpacing='0px';
+ const ph=$('pPhoto'),pw=400,phh=480,px=(W-pw)/2,py=230;
+ x.save();x.beginPath();x.moveTo(px,py+phh);x.lineTo(px,py+pw/2);x.arc(W/2,py+pw/2,pw/2,Math.PI,0);x.lineTo(px+pw,py+phh);x.closePath();x.clip();
+ if(ph&&!ph.hidden&&ph.naturalWidth){const r=Math.max(pw/ph.naturalWidth,phh/ph.naturalHeight),dw=ph.naturalWidth*r,dh=ph.naturalHeight*r;x.drawImage(ph,px+(pw-dw)/2,py+(phh-dh)/2,dw,dh)}else{x.fillStyle='rgba(0,0,0,.25)';x.fillRect(px,py,pw,phh)}
+ x.restore();x.strokeStyle=G;x.lineWidth=8;x.beginPath();x.moveTo(px,py+phh);x.lineTo(px,py+pw/2);x.arc(W/2,py+pw/2,pw/2,Math.PI,0);x.lineTo(px+pw,py+phh);x.closePath();x.stroke();
+ const b=$('pBadge');if(b&&b.naturalWidth){const bs=150,bx=W/2-bs/2,by=py+phh-bs/2;x.save();if(st.role!=='admin'){x.beginPath();x.arc(W/2,by+bs/2,bs/2,0,7);x.fillStyle=col;x.fill();x.clip()}else{x.fillStyle=col;x.fillRect(bx,by,bs,bs)}const r=Math.min(bs/b.naturalWidth,bs/b.naturalHeight);x.drawImage(b,W/2-b.naturalWidth*r/2,by+bs/2-b.naturalHeight*r/2,b.naturalWidth*r,b.naturalHeight*r);x.restore();x.strokeStyle=G;x.lineWidth=5;if(st.role!=='admin'){x.beginPath();x.arc(W/2,by+bs/2,bs/2,0,7);x.stroke()}else x.strokeRect(bx,by,bs,bs)}
+ const WHO_=window.WHO||{};x.fillStyle=G;x.font='700 92px "Grenze Gotisch", serif';x.fillText(WHO_.full||WHO_.first||'Fun Team',W/2,py+phh+180);
+ x.fillStyle=CR;x.font='900 34px Archivo, sans-serif';x.letterSpacing='7px';x.fillText(R[st.role][0].toUpperCase(),W/2,py+phh+240);x.letterSpacing='0px';
+ x.font='500 27px Archivo, sans-serif';x.fillStyle='rgba(242,240,236,.9)';let y=wrapText(x,R[st.role][1],W/2,py+phh+300,W-230,38,3);
+ x.strokeStyle='rgba(231,179,78,.6)';x.lineWidth=2;x.beginPath();x.moveTo(110,H-120);x.lineTo(W-110,H-120);x.stroke();
+ x.fillStyle=G;x.font='800 22px Archivo, sans-serif';x.letterSpacing='4px';x.textAlign='left';x.fillText('KINGDOM OF PRIESTS',110,H-80);x.textAlign='right';x.fillText('FUN TEAM · CLC 27',W-110,H-80);x.letterSpacing='0px';x.textAlign='center';
+ return c}
+$('saveCard').onclick=async()=>{const c=await makeCard(),url=c.toDataURL('image/png'),F=(window.WHO&&WHO.first)||'';
+ const name='CLC 2027 Fun Team Player Card'+(F?' – '+F:'')+'.png';
+ try{const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My CLC 2027 Fun Team player card'});return}}catch(e){if(e&&e.name==='AbortError')return}
+ $('cardImg').src=url;$('cardDl').href=url;$('cardDl').download=name;$('cardBox').hidden=false;$('cardBox').style.display='flex'};
+$('cardClose').onclick=()=>{$('cardBox').hidden=true;$('cardBox').style.display='none'};
+window.makeCard=makeCard;
 $('again').onclick=()=>{$('env').classList.remove('open','breaking');$('scrollStage').classList.remove('open');$('lots').classList.remove('cast','shake');$('cast').textContent='Cast the lot';
+
  const W=window.WHO||{};$('hello').textContent='The lot is about to be cast.';$('tapLine').textContent=(W.first?W.first+', break':'Break')+' the seal to unroll it.';show(0)};
 
 const h=window.claude?.hot;h?.snapshot?.(()=>st);
 }
+
 </script>
+
 </body>
 </html>
